@@ -4,4 +4,4 @@ Priority: optional
 Architecture: @DEB_PKG_ARCH@
 Version: @PKG_VERSION@-@PKG_RELEASE_NUMBER@
 Depends: @PKG_DEPENDS@
-Description: Axelera RISC-V toolchain containing LLVM with newlib and compiler-rt. Custom patches (https://github.com/axelera-ai/tools.llvm-project) are applied.
+Description: Axelera RISC-V toolchain containing LLVM (clang, flang) with newlib and compiler-rt for bare-metal targets, and musl, libc++ and flang-rt for Linux userspace targets. Custom patches (https://github.com/axelera-ai/tools.llvm-project) are applied.
