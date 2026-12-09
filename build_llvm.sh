@@ -27,6 +27,10 @@ cmake -S llvm-project/llvm -B ${BUILDPREFIX}/llvm \
 
 ## Build and install
 echo "[+] Building and installing LLVM"
+# Flang's heaviest sources take several GB each; more jobs exhaust the CI runners' memory.
+FLANG_NPROC=$((NPROC < 4 ? NPROC : 4))
+cmake --build ${BUILDPREFIX}/llvm -j${NPROC} --target clang lld lldb
+cmake --build ${BUILDPREFIX}/llvm -j${FLANG_NPROC} --target flang
 cmake --build ${BUILDPREFIX}/llvm -j${NPROC} --target install
 
 # Copy multilib.yaml so clang -print-multi-lib reports all variants

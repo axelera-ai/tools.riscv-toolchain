@@ -5,10 +5,6 @@ if [[ -z "${NPROC:-}" ]]; then
     else
         NPROC=$(nproc)
     fi
-    # Flang's heaviest sources take several GB each; more jobs exhaust the CI runners' memory.
-    if [[ ${NPROC} -gt 4 ]]; then
-        NPROC=4
-    fi
 fi
 
 # Print the GCC and G++ used in this build
