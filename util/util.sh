@@ -12,6 +12,7 @@ clone_if_not_exists() {
   local BRANCH_OR_TAG=$1
   local REPO_URL=$2
   local TARGET_DIR=${3:-$(basename "$REPO_URL" .git)}
+  local EXPECTED_COMMIT=${4:-}
 
   # Check if the target directory exists
   if [ -d "$TARGET_DIR" ]; then
@@ -19,6 +20,14 @@ clone_if_not_exists() {
   else
     echo "[+] Fetching $TARGET_DIR from $REPO_URL..."
     git clone --depth 1 --single-branch --branch "$BRANCH_OR_TAG" "$REPO_URL" "$TARGET_DIR"
+    # A tag can be moved upstream; refuse anything but the pinned commit.
+    if [ -n "$EXPECTED_COMMIT" ]; then
+      local HEAD_COMMIT=$(git -C "$TARGET_DIR" rev-parse HEAD)
+      if [ "$HEAD_COMMIT" != "$EXPECTED_COMMIT" ]; then
+        echo "[!] $BRANCH_OR_TAG of $REPO_URL resolves to $HEAD_COMMIT, expected $EXPECTED_COMMIT" >&2
+        exit 1
+      fi
+    fi
     rm -rf "$TARGET_DIR/.git"
   fi
 }

@@ -104,7 +104,7 @@ make install
 cd ../..
 
 # Build newlib
-clone_if_not_exists ${NEWLIB_BRANCH} https://cygwin.com/git/newlib-cygwin.git newlib
+clone_if_not_exists ${NEWLIB_BRANCH} https://sourceware.org/git/newlib-cygwin.git newlib
 
 PATH=${INSTALLPREFIX}/bin:${PATH}
 mkdir -p ${BUILDPREFIX}/newlib

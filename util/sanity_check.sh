@@ -36,6 +36,11 @@ if [ "$TOOLCHAIN" = "llvm" ]; then
 
     check "${PREFIX}/lib/clang-runtimes/multilib.yaml"
 
+    # Fortran: driver, intrinsic modules and the musl runtime
+    check "${PREFIX}/bin/flang"
+    check "${PREFIX}/include/flang/iso_fortran_env.mod"
+    check "$(${PREFIX}/bin/clang -print-resource-dir)/lib/riscv64-unknown-linux-musl/libflang_rt.runtime.a"
+
 elif [ "$TOOLCHAIN" = "gcc" ]; then
     # Verify key binaries exist
     for bin in gcc g++ gdb ld as objdump; do
