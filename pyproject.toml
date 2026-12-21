@@ -13,9 +13,7 @@ authors = [
 
 [project.scripts]
 "clang" = "axelera.riscv_llvm_toolchain_minimal.entrypoints:clang"
-"clang++" = "axelera.riscv_llvm_toolchain_minimal.entrypoints:clangxx"
 "riscv64-clang" = "axelera.riscv_llvm_toolchain_minimal.entrypoints:riscv64_clang"
-"riscv64-clang++" = "axelera.riscv_llvm_toolchain_minimal.entrypoints:riscv64_clangxx"
 "lld" = "axelera.riscv_llvm_toolchain_minimal.entrypoints:lld"
 "ld.lld" = "axelera.riscv_llvm_toolchain_minimal.entrypoints:ld_lld"
 "ld64.lld" = "axelera.riscv_llvm_toolchain_minimal.entrypoints:ld64_lld"
@@ -39,6 +37,14 @@ infer-tag = true
 [tool.hatch.build.targets.wheel.force-include]
 # CI produces install-llvm-minimal-wheel/ as a deduplicated copy of
 # install-llvm-minimal/ (see the "Stage wheel toolchain dir" workflow step).
-# The original install-llvm-minimal/ is kept untouched for the .deb / .tar.gz
-# artifacts which can carry symlinks natively.
+# If the CI changes, this needs to be changed as well.
 "install-llvm-minimal-wheel" = "axelera/riscv_llvm_toolchain_minimal"
+
+# Force installing the `python/scripts` into the scripts directory
+[tool.hatch.build.targets.wheel.shared-scripts]
+# Installed into the environment's bin/ as-is; installers rewrite the
+# '#!python' shebang to the target interpreter.
+# Avoids `console-scripts` containing invalid name, 
+# while keeping the same functionality with a wrapper file
+"python/scripts/clang++" = "clang++"
+"python/scripts/riscv64-clang++" = "riscv64-clang++"
