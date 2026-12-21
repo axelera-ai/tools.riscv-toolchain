@@ -1,0 +1,7 @@
+#!python
+# Installed as a wheel data script: entry-point names cannot contain '+'.
+import sys
+from axelera.riscv_llvm_toolchain_minimal.entrypoints import riscv64_clangxx
+
+if __name__ == "__main__":
+    sys.exit(riscv64_clangxx())
